@@ -10,7 +10,11 @@ def independent(mask, adj):
         v = scan & -scan
         scan ^= v
         neighbors = adj[v] & mask
-        if not neighbors & (neighbors - 1):
+        # A degree-two vertex whose neighbours are adjacent is also safe:
+        # at most one member of this triangle can be selected.
+        first = neighbors & -neighbors
+        rest = neighbors ^ first
+        if not rest or (not (rest & (rest - 1)) and adj[first] & rest):
             fixed += 1
             mask ^= v | neighbors
             scan = mask
@@ -27,7 +31,13 @@ def independent(mask, adj):
     if component != mask:
         return fixed + independent(component, adj) + independent(mask ^ component, adj)
 
+    # Seed the lower bound with a maximal independent set.
     best = 0
+    available = mask
+    while available:
+        v = available & -available
+        available &= ~(v | adj[v])
+        best += 1
 
     def search(pool, size):
         nonlocal best

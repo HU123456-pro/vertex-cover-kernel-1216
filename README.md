@@ -1,5 +1,7 @@
 # Minimum vertex cover
 
+A greedy independent set gives the search an initial lower bound. A degree-two vertex in a triangle can be selected immediately because it has no neighbours outside that triangle.
+
 Duplicate edges collapse into adjacency masks. After removing leaves and isolates, the solver finds a maximum independent set in each component. A partition into cliques bounds how many more vertices a branch can take. Subtracting the independent set size from the vertex count gives the minimum cover.
 
 Run `python3 -P -s main.py` with Python 3.13 to read the sole `/input/<id>.in` and write `/output/<id>.out`. For a local run, `python3 -P -s main.py sample.in .` writes `sample.out` in the current directory.
